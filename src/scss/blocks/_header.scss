@@ -1,0 +1,228 @@
+.header {
+  width: 100%;
+  padding: 20px 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  position: fixed;
+  top: 0; left: 0;
+  transition: all 0.3s ease;
+
+  @media (max-width: 768px) {
+    padding: 16px 0;
+  }
+
+  &.scrolled {
+    background-color: var(--bg-elevated);
+  }
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__logo {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  color: var(--text);
+
+  span {
+    color: var(--accent);
+  }
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+    z-index: 1000;
+
+    &.header__nav--open {
+      transform: translateX(0);
+    }
+  }
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 32px;
+  }
+}
+
+.header__nav-link {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 1rem; 
+  font-weight: 500;
+  transition: color 0.3s ease;
+
+  &::after {
+    content: '';
+    width: 0;
+    height: 2px;
+    background-color: var(--accent);
+    border-radius: 8px;
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    transition: width 0.3s ease;
+  }
+
+  &:hover,
+  &.active {
+    color: var(--accent);
+
+    &::after {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    font-size: 1.5rem;
+
+    &::after {
+      display: none;
+    }
+
+    &:hover,
+    &.active {
+      color: var(--text-secondary);
+    }
+  }
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 1001;
+  position: relative;
+
+  @media (max-width: 480px) {
+    gap: 12px;
+  }
+}
+
+.header__cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--accent);
+  }
+}
+
+.header__cart-count {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent);
+  border: 1px solid var(--accent-active);
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 10px;
+  color: var(--accent-text);
+  position: absolute;
+  top: -4px;
+  right: -4px;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--accent);
+  }
+}
+
+.theme-toggle__icon--sun,
+.theme-toggle__icon--moon {
+  width: 20px;
+  height: 20px;
+  stroke: var(--accent);
+}
+
+:root:not([data-theme="light"]) .theme-toggle__icon--sun { display: block; }
+:root:not([data-theme="light"]) .theme-toggle__icon--moon { display: none; }
+[data-theme="light"] .theme-toggle__icon--sun { display: none; }
+[data-theme="light"] .theme-toggle__icon--moon { display: block; }
+
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  @media (max-width: 768px) {
+    display: flex;
+  }
+}
+
+.burger__line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.burger:hover .burger__line {
+  background-color: var(--accent);
+}
+
+.burger.active .burger__line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.burger.active .burger__line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.active .burger__line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
