@@ -1,0 +1,21 @@
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/unbounded/600.css';
+import '@fontsource/unbounded/700.css';
+import '../scss/main.scss';
+
+import { renderHeader, initScrollEffect, initBurgerMenu } from './modules/header';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.getElementById('header');
+  if (header)
+    header.innerHTML = renderHeader();
+  else {
+    console.warn('[HEADER] Элемент с id "header" не найден на странице.');
+    return;
+  }
+
+  initScrollEffect();
+  initBurgerMenu();
+});
