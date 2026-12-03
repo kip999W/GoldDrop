@@ -6,6 +6,7 @@ import '@fontsource/unbounded/700.css';
 import '../scss/main.scss';
 
 import { renderHeader, initScrollEffect, initBurgerMenu } from './modules/header';
+import { initTheme } from './modules/theme';
 
 const initHeader = () => {
   const header = document.getElementById('header');
@@ -22,4 +23,5 @@ const initHeader = () => {
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
+  initTheme();
 });
