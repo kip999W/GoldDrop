@@ -1,6 +1,7 @@
-@import './base/variables';
-@import './base/reset';
-@import './blocks/header';
+@import './base/_variables.scss';
+@import './base/_reset.scss';
+
+@import './blocks/_header.scss';
 
 html {
   scroll-behavior: smooth;
