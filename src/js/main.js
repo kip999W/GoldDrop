@@ -7,9 +7,9 @@ import '../scss/main.scss';
 
 import { renderHeader, initScrollEffect, initBurgerMenu } from './modules/header';
 
-document.addEventListener('DOMContentLoaded', () => {
+const initHeader = () => {
   const header = document.getElementById('header');
-  if (header)
+  if (header) 
     header.innerHTML = renderHeader();
   else {
     console.warn('[HEADER] Элемент с id "header" не найден на странице.');
@@ -18,4 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initScrollEffect();
   initBurgerMenu();
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  initHeader();
 });
