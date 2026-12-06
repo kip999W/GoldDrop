@@ -5,8 +5,9 @@ import '@fontsource/unbounded/600.css';
 import '@fontsource/unbounded/700.css';
 import '../scss/main.scss';
 
-import { renderHeader, initScrollEffect, initBurgerMenu } from './modules/header';
+import { renderHeader, initScrollEffect, initBurgerMenu, initActiveMenu } from './modules/header';
 import { initTheme } from './modules/theme';
+import { initPricing } from './modules/pricing';
 
 const initHeader = () => {
   const header = document.getElementById('header');
@@ -19,9 +20,12 @@ const initHeader = () => {
 
   initScrollEffect();
   initBurgerMenu();
+  initActiveMenu();
 };
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initTheme();
+
+  initPricing();
 });
