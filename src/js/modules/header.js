@@ -70,6 +70,22 @@ export const initBurgerMenu = () => {
   };
 };
 
+export const initActiveMenu = () => {
+  const navLinks = document.querySelectorAll('.header__nav-link');
+  if (!navLinks.length) {
+    console.warn('[HEADER] Элементы .header__nav-link не найдены.');
+    return;
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      navLinks.forEach(l => l.classList.remove('active'));
+
+      this.classList.add('active');
+    });
+  });
+};
+
 export const renderHeader = () => `
   <header class="header">
       <div class="container header__container">
@@ -80,13 +96,13 @@ export const renderHeader = () => `
         <nav class="header__nav">
           <ul class="header__nav-list">
             <li class="header__nav-item">
-              <a href="/" class="header__nav-link active">Главная</a>
+              <a href="#hero" class="header__nav-link active">Главная</a>
             </li>
             <li class="header__nav-item">
-              <a href="#" class="header__nav-link">Купить голду</a>
+              <a href="#pricing" class="header__nav-link">Купить голду</a>
             </li>
             <li class="header__nav-item">
-              <a href="#" class="header__nav-link">Как это работает</a>
+              <a href="#howItWorks" class="header__nav-link">Как это работает</a>
             </li>
             <li class="header__nav-item">
               <a href="#" class="header__nav-link">Отзывы</a>
