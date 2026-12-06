@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "amount": 100,
+    "price": 80,
+    "oldPrice": 119,
+    "isHit": false,
+    "image": "/img/products/gold/100g.png"
+  },
+  {
+    "id": 2,
+    "amount": 500,
+    "price": 400,
+    "oldPrice": 595,
+    "isHit": false,
+    "image": "/img/products/gold/500g.png"
+  },
+  {
+    "id": 3,
+    "amount": 1000,
+    "price": 800,
+    "oldPrice": 1190,
+    "isHit": false,
+    "image": "/img/products/gold/1000g.png"
+  },
+  {
+    "id": 4,
+    "amount": 3000,
+    "price": 999,
+    "oldPrice": 2400,
+    "isHit": false,
+    "image": "/img/products/gold/3000g.png"
+  }
+]
