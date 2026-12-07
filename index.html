@@ -201,7 +201,102 @@
           </div>
         </div>
       </section>
+
+      <section class="contact section" id="contact">
+        <div class="container contact__container">
+          <div class="contact__info">
+            <h2 class="section-title">Остались вопросы?</h2>
+            <p class="contact__desc">
+              Напишите нам, и мы ответим в течение 15 минут. Поможем с заказом, 
+              оплатой или подскажем, как получить голду быстрее.
+            </p>
+            
+            <ul class="contact__list">
+              <li class="contact__list-item">
+                <div class="contact__icon">✉️</div>
+                <div>
+                  <span class="contact__label">Email</span>
+                  <a href="mailto:support@golddrop.ru" class="contact__link">support@golddrop.ru</a>
+                </div>
+              </li>
+              <li class="contact__list-item">
+                <div class="contact__icon">💬</div>
+                <div>
+                  <span class="contact__label">Telegram</span>
+                  <a href="https://t.me/golddrop_support" target="_blank" class="contact__link">@golddrop_support</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact__form form" method="post" id="contactForm" novalidate>
+            <div class="form__group" data-field="email">
+              <label class="form__label" for="email">Email <span class="form__required">*</span></label>
+              <input type="email" id="email" name="email" class="form__input" placeholder="example@mail.ru" autocomplete="email">
+              <span class="form__error" data-error="email"></span>
+            </div>
+
+            <div class="form__group" data-field="message">
+              <label class="form__label" for="message">Сообщение <span class="form__required">*</span></label>
+              <textarea id="message" name="message" class="form__textarea" placeholder="Опишите ваш вопрос..." rows="5"></textarea>
+              <span class="form__error" data-error="message"></span>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full form__submit">Отправить</button>
+
+            <div class="form__success" id="formSuccess">
+              ✓ Сообщение отправлено! Мы ответим на указанную почту.
+            </div>
+          </form>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a href="/" class="footer__logo">
+              Gold<span>Drop</span>
+            </a>
+            <p class="footer__desc">
+              Самый быстрый и безопасный сервис по покупке игровой валюты для Standoff 2. 
+              Работаем 24/7 без выходных.
+            </p>
+          </div>
+
+          <div class="footer__nav-col">
+            <h4 class="footer__title">Навигация</h4>
+            <ul class="footer__list">
+              <li><a href="#hero" class="footer__link">Главная</a></li>
+              <li><a href="#pricing" class="footer__link">Купить голду</a></li>
+              <li><a href="#howItWorks" class="footer__link">Как это работает</a></li>
+              <li><a href="#reviews" class="footer__link">Отзывы</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__nav-col">
+            <h4 class="footer__title">Помощь</h4>
+            <ul class="footer__list">
+              <li><a href="#faq" class="footer__link">FAQ</a></li>
+              <li><a href="#contact" class="footer__link">Связаться с нами</a></li>
+              <li><a href="#" class="footer__link">Политика конфиденциальности</a></li>
+              <li><a href="#" class="footer__link">Пользовательское соглашение</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <p class="footer__copyright">
+            &copy; 2026 GoldDrop. Все права защищены.
+          </p>
+          <p class="footer__disclaimer">
+            Сайт не является официальным продуктом Axlebolt. Standoff 2 — торговая марка разработчика. 
+            Покупка игровой валюты осуществляется на ваш страх и риск.
+          </p>
+        </div>
+      </div>
+    </footer>
 
     <script type="module" src="/src/js/main.js"></script>
   </body>
