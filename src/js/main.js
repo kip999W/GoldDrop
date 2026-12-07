@@ -7,6 +7,7 @@ import '@fontsource/unbounded/700.css';
 import '../scss/main.scss';
 
 import { renderHeader, initScrollEffect, initBurgerMenu, initActiveMenu } from './modules/header';
+import { initSmoothScroll } from './modules/scroll';
 import { initTheme } from './modules/theme';
 import { initPricing } from './modules/pricing';
 import { initReviews } from './modules/reviews';
@@ -28,6 +29,7 @@ const initHeader = () => {
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
+  initSmoothScroll();
   initTheme();
   initPricing();
   initReviews();
