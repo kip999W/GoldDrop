@@ -105,10 +105,10 @@ export const renderHeader = () => `
               <a href="#howItWorks" class="header__nav-link">Как это работает</a>
             </li>
             <li class="header__nav-item">
-              <a href="#" class="header__nav-link">Отзывы</a>
+              <a href="#reviews" class="header__nav-link">Отзывы</a>
             </li>
             <li class="header__nav-item">
-              <a href="#" class="header__nav-link">FAQ</a>
+              <a href="#faq" class="header__nav-link">FAQ</a>
             </li>
             <li class="header__nav-item">
               <a href="#contact" class="header__nav-link">Контакты</a>
