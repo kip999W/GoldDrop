@@ -3,12 +3,14 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/unbounded/600.css';
 import '@fontsource/unbounded/700.css';
+
 import '../scss/main.scss';
 
 import { renderHeader, initScrollEffect, initBurgerMenu, initActiveMenu } from './modules/header';
 import { initTheme } from './modules/theme';
 import { initPricing } from './modules/pricing';
 import { initReviews } from './modules/reviews';
+import { initContactForm } from './modules/contact';
 
 const initHeader = () => {
   const header = document.getElementById('header');
@@ -29,4 +31,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initPricing();
   initReviews();
+  initContactForm();
 });
