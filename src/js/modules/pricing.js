@@ -1,4 +1,5 @@
 import rawData from '../data/json/goldData.json';
+import { createElement } from '../utils/dom';
 
 const getGoldData = async () => {
   try {
@@ -22,21 +23,6 @@ const getGoldData = async () => {
 };
 
 const formatPrice = (value) => `${value.toLocaleString('ru-RU')} ₽`;
-
-const createElement = (tag, className, content = null) => {
-  const element = document.createElement(tag);
-  if (className)
-    element.className = className;
-
-  if (content !== null) {
-    if (typeof content === 'string' || typeof content === 'number')
-      element.textContent = content;
-    else if (content instanceof Node)
-      element.appendChild(content);
-  }
-
-  return element;
-};
 
 const createPricingCard = (item) => {
   const card = createElement('li', 'pricing__card');
