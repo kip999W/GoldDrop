@@ -8,6 +8,7 @@ import '../scss/main.scss';
 import { renderHeader, initScrollEffect, initBurgerMenu, initActiveMenu } from './modules/header';
 import { initTheme } from './modules/theme';
 import { initPricing } from './modules/pricing';
+import { initReviews } from './modules/reviews';
 
 const initHeader = () => {
   const header = document.getElementById('header');
@@ -26,6 +27,6 @@ const initHeader = () => {
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initTheme();
-
   initPricing();
+  initReviews();
 });
