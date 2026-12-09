@@ -12,6 +12,8 @@ import { initTheme } from './modules/theme';
 import { initPricing } from './modules/pricing';
 import { initReviews } from './modules/reviews';
 import { initContactForm } from './modules/contact';
+import { updateHeaderCount } from './utils/cart-storage';
+import { initModals } from './modules/modal/modal';
 
 const initHeader = () => {
   const header = document.getElementById('header');
@@ -34,4 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPricing();
   initReviews();
   initContactForm();
+  updateHeaderCount();
+
+  initModals();
 });
