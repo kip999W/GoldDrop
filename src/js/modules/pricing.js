@@ -1,5 +1,7 @@
 import rawData from '../data/json/goldData.json';
-import { createElement } from '../utils/dom';
+import { addToCart } from '../utils/cart-storage.js';
+import { createElement } from '../utils/dom.js';
+import { formatPrice } from '../utils/format.js';
 
 const getGoldData = async () => {
   try {
@@ -21,8 +23,6 @@ const getGoldData = async () => {
     return [];
   }
 };
-
-const formatPrice = (value) => `${value.toLocaleString('ru-RU')} ₽`;
 
 const createPricingCard = (item) => {
   const card = createElement('li', 'pricing__card');
@@ -63,16 +63,13 @@ const createPricingCard = (item) => {
 
 export const initPricing = async () => {
   const container = document.getElementById('pricing__grid');
-  if (!container) {
-    console.warn('[PRICING] Контейнер #pricing__grid не найден.');
+  if (!container) 
     return;
-  }
 
   container.innerHTML = '<li class="pricing__loader">Загрузка товаров...</li>';
 
   try {
     const products = await getGoldData();
-
     container.innerHTML = '';
 
     if (products.length === 0) {
@@ -84,8 +81,24 @@ export const initPricing = async () => {
     products.forEach(product => {
       fragment.appendChild(createPricingCard(product));
     });
-
     container.appendChild(fragment);
+
+    container.addEventListener('click', (event) => {
+      const btn = event.target.closest('.pricing__btn');
+      if (!btn) return;
+
+      const productId = Number(btn.dataset.id);
+      addToCart(productId);
+      
+      const originalText = btn.textContent;
+      btn.textContent = 'Добавлено ✓';
+      btn.style.backgroundColor = 'var(--success)';
+      
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.backgroundColor = '';
+      }, 1500);
+    });
 
   } catch (error) {
     console.error('[PRICING] Ошибка рендеринга: ', error);
