@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Корзина — GoldDrop</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/public/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/public/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/public/img/favicon/favicon-16x16.png">
+    <script type="module" src="/src/js/cart.js"></script>
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <main class="cart-page section">
+      <div class="container">
+        <h1 class="section-title">Ваша корзина</h1>
+        
+        <div class="cart-layout">
+          <div class="cart-items" id="cart-items"></div>
+
+          <aside class="cart-summary">
+            <h2 class="cart-summary__title">Итого</h2>
+            <div class="cart-summary__row">
+              <span>Товары (<span id="cart-count">0</span>)</span>
+              <span id="cart-total">0 ₽</span>
+            </div>
+            <div class="cart-summary__row cart-summary__row--total">
+              <span>К оплате:</span>
+              <span id="cart-final-total">0 ₽</span>
+            </div>
+            <button class="btn btn--primary btn--full" id="checkout-btn">Перейти к оплате</button>
+            <a href="/" class="cart-summary__back">← Вернуться в магазин</a>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a href="/" class="footer__logo">
+              Gold<span>Drop</span>
+            </a>
+            <p class="footer__desc">
+              Самый быстрый и безопасный сервис по покупке игровой валюты для Standoff 2. 
+              Работаем 24/7 без выходных.
+            </p>
+          </div>
+
+          <div class="footer__nav-col">
+            <h4 class="footer__title">Навигация</h4>
+            <ul class="footer__list">
+              <li><a href="/#hero" class="footer__link">Главная</a></li>
+              <li><a href="/#pricing" class="footer__link">Купить голду</a></li>
+              <li><a href="/#howItWorks" class="footer__link">Как это работает</a></li>
+              <li><a href="/#reviews" class="footer__link">Отзывы</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__nav-col">
+            <h4 class="footer__title">Помощь</h4>
+            <ul class="footer__list">
+              <li><a href="/#faq" class="footer__link">FAQ</a></li>
+              <li><a href="/#contact" class="footer__link">Связаться с нами</a></li>
+              <li><a href="#" class="footer__link" data-modal-target="privacy-modal">Политика конфиденциальности</a></li>
+              <li><a href="#" class="footer__link" data-modal-target="terms-modal">Пользовательское соглашение</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <p class="footer__copyright">
+            &copy; 2026 GoldDrop. Все права защищены.
+          </p>
+          <p class="footer__disclaimer">
+            Сайт не является официальным продуктом Axlebolt. Standoff 2 — торговая марка разработчика. 
+            Покупка игровой валюты осуществляется на ваш страх и риск.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div id="modals-root"></div>
+  </body>
+</html>
