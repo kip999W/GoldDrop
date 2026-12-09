@@ -96,22 +96,22 @@ export const renderHeader = () => `
         <nav class="header__nav">
           <ul class="header__nav-list">
             <li class="header__nav-item">
-              <a href="#hero" class="header__nav-link active">Главная</a>
+              <a href="/#hero" class="header__nav-link">Главная</a>
             </li>
             <li class="header__nav-item">
-              <a href="#pricing" class="header__nav-link">Купить голду</a>
+              <a href="/#pricing" class="header__nav-link">Купить голду</a>
             </li>
             <li class="header__nav-item">
-              <a href="#howItWorks" class="header__nav-link">Как это работает</a>
+              <a href="/#howItWorks" class="header__nav-link">Как это работает</a>
             </li>
             <li class="header__nav-item">
-              <a href="#reviews" class="header__nav-link">Отзывы</a>
+              <a href="/#reviews" class="header__nav-link">Отзывы</a>
             </li>
             <li class="header__nav-item">
-              <a href="#faq" class="header__nav-link">FAQ</a>
+              <a href="/#faq" class="header__nav-link">FAQ</a>
             </li>
             <li class="header__nav-item">
-              <a href="#contact" class="header__nav-link">Контакты</a>
+              <a href="/#contact" class="header__nav-link">Контакты</a>
             </li>
           </ul>
         </nav>
