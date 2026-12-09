@@ -3,16 +3,23 @@ export const initSmoothScroll = () => {
   anchors.forEach(anchor => {
     anchor.addEventListener('click', event => {
       const href = anchor.getAttribute('href');
-      const blockId = href && href.substring(1);
+      if (!href.startsWith('#') && !href.startsWith('/#')) 
+        return;
+
+      const blockId = href.split('#')[1];
       const target = blockId && document.getElementById(blockId);
+      
       if (!target)
         return;
 
       event.preventDefault();
+
       target.scrollIntoView({
         behavior: 'smooth',
         block: 'start'
       });
+
+      history.pushState(null, null, `#${blockId}`);
     });
   });
 };
